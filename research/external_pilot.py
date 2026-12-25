@@ -1,11 +1,18 @@
 """Выбор только OF-Synthetic train из опубликованных CSV и неизменяемого TAR."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import csv
 import hashlib
 import tarfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from external_download import OF, OF_TAR, OF_SIZE, HF, LOG, grab, require, init, sha256
+from research.external_download import OF, OF_TAR, OF_SIZE, HF, LOG, grab, require, init, sha256
 
 # Границы полных записей TAR версии 83572a37. Все смещения кратны 512.
 BLOCKS = {"lie_down": (1024, 96), "stand_up": (1046974976, 96),
@@ -111,6 +118,8 @@ def of_extract(archive=OF_TAR):
 
 
 if __name__ == "__main__":
+    from arguments import Parser
+    Parser(description=__doc__).parse_args()
     init()
     blocks()
     of_extract()

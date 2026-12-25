@@ -4,20 +4,25 @@
 CC BY-NC-SA 4.0, только для некоммерческого академического применения.
 Источник и обязательная ссылка на статью приведены в паспорте.
 """
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 from arguments import Parser
 import csv
 import hashlib
 import re
 import shutil
 import struct
-import sys
 import time
 import zipfile
 import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 

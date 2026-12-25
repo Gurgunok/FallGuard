@@ -1,7 +1,13 @@
 """Подготовка UE4 и изолированной внешней проверки для FallGuard V4."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import json
 import shutil
-import sys
 import threading
 import time
 import zipfile
@@ -9,10 +15,9 @@ import zlib
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
-import external
-from external_download import (CLASSES, ROOT, UE, UE_SIZE, UE_ZIP, ZipWindow, drive_link,
+from research import external
+from research.external_download import (CLASSES, ROOT, UE, UE_SIZE, UE_ZIP, ZipWindow, drive_link,
                                grab, require, ue_catalog, ue_index, ue_name, ue_selection)
 from arguments import Parser
 
@@ -87,7 +92,7 @@ def test():
             and all(r["source"] == "Le2i" and r["split"] == "test" and r["status"] == "decoded"
                     and not r["excluded"] for r in records), "Нарушена изоляция теста")
     require(len({r["digest"] for r in records}) == 38, "В тестовой части есть повтор")
-    from expand_real import partitions
+    from research.expand_real import partitions
     labels, parts = partitions(True)
     reference = {"le2i-"+k.replace("/", "-"): "le2i-P"+labels[k][0]["subject"]
                  for k in parts if parts[k]=="test"}
@@ -98,7 +103,7 @@ def test():
 
 def _real_partition(part, partial=False):
     """Группы и исходный список повторно сверяются с неизменяемым cs-разбиением."""
-    from expand_real import partitions
+    from research.expand_real import partitions
     require(part in ("train", "val"), "В тестовую часть переходить запрещено")
     labels, parts = partitions(True)
     rows = external.read_csv(LOG/f"le2i_{part}.csv")
@@ -243,7 +248,7 @@ def main():
     if args.source == "ue4":
         ue_prepare(args.offline, args.workers, args.archive)
     else:
-        from expand_real import prepare
+        from research.expand_real import prepare
         prepare(args.offline, args.workers, args.archive, args.part)
 
 

@@ -1,16 +1,21 @@
 """Подготовка синтетических обучающих записей. Метки не передаются модели позы."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import csv
 import hashlib
 import json
-import sys
 from collections import Counter
-from pathlib import Path
 
 import cv2
 import numpy as np
 
-from external_download import ROOT, UE, OF, LOG, UE_VIEW, HF, HF_COMMIT, UE_SIZE, require, init
-from external_pilot import metadata
+from research.external_download import ROOT, UE, OF, LOG, UE_VIEW, HF, HF_COMMIT, UE_SIZE, require, init
+from research.external_pilot import metadata
 
 MANIFEST = ROOT / "evidence/dataset_manifest.csv"
 PILOT = LOG / "pilot.csv"
@@ -188,6 +193,8 @@ def build():
 
 
 if __name__ == "__main__":
+    from arguments import Parser
+    Parser(description=__doc__).parse_args()
     init()
     sys.stdout.reconfigure(encoding="utf-8")
     build()

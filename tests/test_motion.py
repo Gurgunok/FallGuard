@@ -5,10 +5,11 @@ import sys
 import unittest
 from unittest.mock import patch
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from motion import DetectorV2,Motion,measure
 from pipeline import demo,process
-from verify_study import match
+from research.verify_study import match
 
 
 def skel(k):

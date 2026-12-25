@@ -1,13 +1,19 @@
 """Потоковые измерения. Валидация и тест физически разделены, тест доступен после фиксации."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import hashlib
 import time
 import json
-from pathlib import Path
 import numpy as np
 from media import video,pngs
 from model import ROOT,FULL,HASHES
 from arguments import Parser
-from prepare_v4 import OUT,read,sha,write
+from research.prepare_poses import OUT,read,sha,write
 from pose_engine import Engine,packet
 from temporal_runtime import StreamPose,predict,eligible
 from temporal_features import geometry,windows
@@ -18,14 +24,17 @@ RUNTIME=ROOT/'src/runtime.json'
 
 
 def frozen():
-    cfg=json.loads((OUT/'selected.json').read_text(encoding='utf8'))
+    protocol = OUT / 'selected.json'
+    if not protocol.is_file():
+        raise FileNotFoundError('Нет протокола зафиксированного эксперимента. См. research/README.md.')
+    cfg=json.loads(protocol.read_text(encoding='utf8'))
     for f,h in cfg['hashes'].items():
         if sha(ROOT/f)!=h:raise RuntimeError('После фиксации изменён '+f)
     return cfg
 
 
 def records(part,partial=False):
-    import expand
+    from research import expand
     if part=='val':return expand.real_val(partial=partial)
     if part=='cases':
         return [dict(sequence=path.stem,path=path.relative_to(ROOT).as_posix(),digest=sha(path))
@@ -36,7 +45,7 @@ def records(part,partial=False):
     if part=='test':return expand.test()
     if part=='retro':return [r for r in read(ROOT/'evidence/runs/results.csv') if r['split']=='test']
     if part=='cauca':
-        import external_real
+        from research import external_real
         return external_real.pilot()
     raise ValueError(part)
 

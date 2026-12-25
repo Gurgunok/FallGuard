@@ -11,12 +11,13 @@ from unittest.mock import patch
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(ROOT / "src"))
-import expand
-import expand_avi
-import expand_audit
-import expand_real
-import external_download
+from research import expand
+from research import expand_avi
+from research import expand_audit
+from research import expand_real
+from research import external_download
 
 
 def riff(kind, payload):

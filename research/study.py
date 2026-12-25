@@ -1,14 +1,20 @@
 """Сравнение на 20 событиях разработки. Функции обучения не получают контрольные наблюдения."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 from collections import Counter
 import csv
 import json
 import hashlib
-from pathlib import Path
 import numpy as np
 from motion import Motion, DetectorV2, NAMES, rules, decision, energy, score_model
-from extract_features import CACHE,RUN
+from research.extract_features import CACHE,RUN
 from model import ROOT,HASHES
-from pipeline import CONFIG
+from research.rule_pipeline import CONFIG
 
 SEED=151318
 COMBOS={'real':(), 'real+UE4':('UE4',), 'real+OF':('OmniFall',),'real+both':('UE4','OmniFall')}
@@ -56,7 +62,7 @@ def observation(record):
 
 
 def training():
-    from external import pilot
+    from research.external import pilot
     real=[]
     for prefix in ['fall','adl']:
         for i in range(1,11):
@@ -139,6 +145,20 @@ def predict(r,policy):
                 first_ms=first)
 
 
+def profile_files():
+    """Одни и те же файлы при фиксации и повторной проверке эксперимента."""
+    folder = Path(__file__).resolve().parent
+    return {
+        'motion.py': ROOT / 'src/motion.py',
+        'detector.py': ROOT / 'src/detector.py',
+        'pose_geometry.py': ROOT / 'src/pose_geometry.py',
+        'pose_engine.py': ROOT / 'src/pose_engine.py',
+        'rule_pipeline.py': folder / 'rule_pipeline.py',
+        'study.py': folder / 'study.py',
+        'selection.json': CONFIG,
+    }
+
+
 def experiment():
     real,ext=training()
     predictions=[]
@@ -183,11 +203,12 @@ def experiment():
         settings.update(mode='hybrid' if hy else 'ml',classifier=model,threshold=.80 if hy else .60)
     CONFIG.write_text(json.dumps(settings,indent=2),encoding='utf8')
     print('Выбор на разработке',selected)
-    freeze={n:hashlib.sha256((ROOT/'src'/n).read_bytes()).hexdigest() for n in
-            ('motion.py','pipeline.py','pose_engine.py','study.py','selection.json')}
+    freeze={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in profile_files().items()}
     freeze['model']=HASHES['full']
     (RUN/'frozen.json').write_text(json.dumps(freeze,indent=2),encoding='utf8')
 
 
 if __name__=='__main__':
+    from arguments import Parser
+    Parser(description=__doc__).parse_args()
     experiment()

@@ -90,6 +90,8 @@ def convert(name, base=DATA):
 
 
 if __name__ == '__main__':
-    import sys
-    for seq in sys.argv[1:] or ['fall-01', 'adl-01']:
+    from arguments import Parser
+    parser = Parser(description='Подготовка учебных MP4 из цветных кадров URFD.')
+    parser.add_argument('sequences', nargs='*', metavar='РЯД', help='например fall-12 adl-01')
+    for seq in parser.parse_args().sequences or ['fall-01', 'adl-01']:
         convert(seq)

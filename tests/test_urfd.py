@@ -8,8 +8,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(HERE / "src"))
-import urfd_download as urfd
+from research import urfd_download as urfd
 
 
 class Reply(io.BytesIO):

@@ -1,4 +1,11 @@
 """Официальные источники UE4 и OF-Synthetic. Скачивание без входа и без пользовательских токенов."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 from arguments import Parser
 from collections import defaultdict, Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -10,10 +17,8 @@ import io
 import re
 import shutil
 import struct
-import sys
 import time
 import zipfile
-from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -292,7 +297,7 @@ def omni_download():
 
 
 def inventory(archive, extract=False):
-    from external_pilot import metadata
+    from research.external_pilot import metadata
     labels, parts = metadata()
     seen = set()
     counts = Counter()
@@ -349,7 +354,7 @@ def main():
         require(not args.full and not args.extract_train, "UE4 обрабатывается диапазонами пилота")
         ue_download(local=args.archive or UE_ZIP, offline=args.offline, workers=args.workers)
         return
-    from external_pilot import blocks, of_extract
+    from research.external_pilot import blocks, of_extract
     for fn in HASHES:
         if "caucafall" not in fn:
             annotation(fn, args.offline)

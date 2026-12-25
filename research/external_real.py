@@ -1,18 +1,23 @@
 """Независимая проверка на CAUCAFall v4. Получение записей и разметки без вычисления признаков."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 from arguments import Parser
 import json
 import os
 import subprocess
-import sys
 import zipfile
 import zlib
 from collections import defaultdict, Counter
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from urllib.parse import urlparse
 
-from external import read_csv, save_csv, base, decode, frames
-from external_download import ROOT, LOG, HF_COMMIT, init, require, grab, ZipWindow, annotation, sha256
+from research.external import read_csv, save_csv, base, decode, frames
+from research.external_download import ROOT, LOG, HF_COMMIT, init, require, grab, ZipWindow, annotation, sha256
 
 REAL = ROOT / "data_external/CAUCAFall"
 ZIP = REAL / "Dataset CAUCAFall.zip"

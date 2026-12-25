@@ -1,7 +1,13 @@
 """Повторная проверка UE4 и технический контроль AVI Le2i без запуска распознавания."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import json
 import os
-import sys
 import time
 from collections import Counter, defaultdict
 
@@ -12,11 +18,11 @@ if __name__ == "__main__":
 import cv2
 import numpy as np
 
-import expand
-import expand_avi
+from research import expand
+from research import expand_avi
 from arguments import Parser
-from external import read_csv, save_csv
-from external_download import ROOT, require, sha256
+from research.external import read_csv, save_csv
+from research.external_download import ROOT, require, sha256
 
 LOG = expand.LOG
 

@@ -1,13 +1,20 @@
 """Воспроизводимый поток оценённых ориентиров без хранения декодированных изображений."""
-import csv,hashlib,json,sys,time,os,shutil,subprocess
-from datetime import datetime
+import sys
 from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
+import csv,hashlib,json,time,os,shutil,subprocess
+from datetime import datetime
 from collections import defaultdict,deque
 from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
 from model import ROOT,HASHES
-from pose_cuda import PoseCUDA,prepare,to_points,BATCH
+from pose_projection import prepare, to_points
+from research.pose_cuda import PoseCUDA, BATCH
 from arguments import Parser
 
 OUT=ROOT/'evidence/v4'
@@ -66,13 +73,13 @@ def omni_jobs():
 def jobs(part,partial=False):
     if part=='of':return omni_jobs()
     if part=='ue':
-        from expand import ue4
+        from research.expand import ue4
         return [{**r,'source':'ue'} for r in ue4()]
     if part in ('train','val','external'):
-        import expand
+        from research import expand
         return [{**r,'source':part} for r in (expand.test() if part=='external' else {'train':expand.real_train,'val':expand.real_val}[part](partial=partial))]
     if part=='cauca':
-        import external_real
+        from research import external_real
         return [{**r,'source':'cauca'} for r in external_real.pilot()]
     if part in ('dev','retro'):
         return [dict(source=part,sequence=r['sequence'],group=r['sequence'],truth=int(r['truth']),
@@ -127,7 +134,7 @@ def load(row):
         from media import pngs
         stream=pngs(row['sequence'])
     elif row['source']=='ue':
-        from expand import frames
+        from research.expand import frames
         stream=frames({**row,'source':'UE4'})
     elif row['source'] in ('external','cauca','train','val'):
         from media import video

@@ -1,22 +1,31 @@
 """Оценка после заморозки. Не импортирует классификаторы обучения и не рассылает сообщений."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import csv
 import json
 import hashlib
 from statistics import median
 from time import perf_counter
-from pathlib import Path
 import numpy as np
 from model import ROOT,FULL
 from media import pngs
-from pipeline import process
-from pipeline_v1 import process as reference
-from study import read,write,metrics,RUN
+from research.rule_pipeline import process
+from research.reference_pipeline import process as reference
+from research.study import read,write,metrics,RUN,profile_files
 
 
 def check():
     config=json.loads((RUN/'frozen.json').read_text(encoding='utf8'))
+    files = {**profile_files(), 'model': FULL}
+    if set(config) != set(files):
+        raise RuntimeError('Состав профиля не совпадает. Нужен протокол соответствующего эксперимента.')
     for key,value in config.items():
-        path=FULL if key=='model' else ROOT/'src'/key
+        path=files[key]
         if hashlib.sha256(path.read_bytes()).hexdigest()!=value:
             raise RuntimeError('После фиксации изменён '+key)
 
@@ -93,7 +102,7 @@ def aggregate(rows):
 
 def main():
     check()
-    import external_real
+    from research import external_real
     allrows=[]
     stats={}
     originals=[r for r in read(ROOT/'evidence/runs/results.csv') if r['split']=='test']
@@ -118,4 +127,6 @@ def main():
 
 
 if __name__=='__main__':
+    from arguments import Parser
+    Parser(description=__doc__).parse_args()
     main()

@@ -10,9 +10,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.request import urlopen
 
-from expand import LOG, REAL, TEST_LIST, checkpoint, frames, reserve, test
-from external import base, read_csv, save_csv
-from external_download import HF, HF_COMMIT, ZipWindow, grab, require, sha256
+from research.expand import LOG, REAL, TEST_LIST, checkpoint, frames, reserve, test
+from research.external import base, read_csv, save_csv
+from research.external_download import HF, HF_COMMIT, ZipWindow, grab, require, sha256
 
 SIZE = 9608701260
 URL = "https://search-data.ubfc.fr/imvia/dl_data.php?file=101"
@@ -141,7 +141,7 @@ def mark_duplicates(done):
 
 
 def prepare(offline=False, workers=2, archive=None, part="test"):
-    from external_download import ROOT
+    from research.external_download import ROOT
     require(part in ("train","val","test"),"Неизвестная часть")
     listing = TEST_LIST if part=="test" else LOG/f"le2i_{part}.csv"
     for path in (LOG, REAL/part, REAL/"temporary"):
@@ -223,6 +223,6 @@ def prepare(offline=False, workers=2, archive=None, part="test"):
     if part=="test":
         rows = test()
     else:
-        from expand import real_train, real_val
+        from research.expand import real_train, real_val
         rows = real_train() if part=="train" else real_val()
     print("Состав Le2i", Counter(r["truth"] for r in rows))

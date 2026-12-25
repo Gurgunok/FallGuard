@@ -1,13 +1,19 @@
 """Независимые прогоны без чтения разметки детектором. Единица учёта — запись."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 from arguments import Parser
 import csv
 import hashlib
 import json
-from pathlib import Path
 from time import perf_counter
 from model import ROOT, DIGEST
 from media import pngs
-from pipeline_v1 import process
+from research.reference_pipeline import process
 
 
 def partition():
@@ -58,8 +64,9 @@ def stats(rows):
 
 
 def fingerprint():
-    return {f:hashlib.sha256((ROOT/'src'/f).read_bytes()).hexdigest()
-            for f in ('detector.py','pipeline_v1.py','media.py')} | {'weights':DIGEST}
+    files = [ROOT / 'src' / name for name in ('detector.py', 'pose_geometry.py', 'media.py')]
+    files.append(Path(__file__).with_name('reference_pipeline.py'))
+    return {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files} | {'weights': DIGEST}
 
 
 def main():

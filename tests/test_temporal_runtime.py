@@ -9,6 +9,7 @@ import numpy as np
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(ROOT/'src'))
 from observation_states import Tracker
 from temporal_features import COLUMNS,geometry,labels,windows
@@ -16,7 +17,7 @@ from temporal_runtime import StreamFeatures,read_weights,predict,eligible
 from skeleton import render
 from test_motion import skel
 from pipeline import process,policy
-from holdout_v4 import statistics,result
+from research.holdout import statistics,result
 
 
 class TemporalTests(unittest.TestCase):

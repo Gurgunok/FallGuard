@@ -1,5 +1,7 @@
 """Русские подписи и диагностика параметров консольных утилит."""
 import argparse
+from pathlib import Path
+import sys
 
 
 class Parser(argparse.ArgumentParser):
@@ -10,4 +12,6 @@ class Parser(argparse.ArgumentParser):
         self.add_argument('-h','--help',action='help',help='показать справку')
 
     def error(self, message):
-        self.exit(2, f'Проверьте параметры. Справка доступна по команде python src/{self.prog} --help\n')
+        folder = Path(sys.argv[0]).resolve().parent.name
+        script = Path(sys.argv[0]).name
+        self.exit(2, f'Проверьте параметры. Справка доступна по команде python {folder}/{script} --help\n')

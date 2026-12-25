@@ -1,33 +1,18 @@
 """Пакетный прогон проверенного графа YOLO11n Pose из проекта. Только инференс."""
+import sys
 from pathlib import Path
-import math
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import numpy as np
 import cv2
 from model import FILES,checked
 
-ID=[0,2,5,7,8,11,12,13,14,15,16,23,24,25,26,27,28]
+from pose_projection import prepare, to_points
+
 BATCH=32
-
-
-def prepare(frame):
-    h,w=frame.shape[:2]
-    k=min(640/w,480/h)
-    ww,hh=round(w*k),round(h*k)
-    x,y=(640-ww)//2,(480-hh)//2
-    img=np.full((480,640,3),114,dtype=np.uint8)
-    cv2.resize(frame,(ww,hh),dst=img[y:y+hh,x:x+ww])
-    return img,(k,x,y,ww,hh)
-
-
-def to_points(raw,geo):
-    k,x,y,ww,hh=geo
-    out=np.zeros((len(raw),33,3),np.float32)
-    a=raw[:,5:].reshape(-1,17,3).astype(np.float32)
-    valid=(raw[:,4,None]>=.30)&(a[:,:,0]>=x)&(a[:,:,0]<x+ww)&(a[:,:,1]>=y)&(a[:,:,1]<y+hh)
-    a[:,:,0]=(a[:,:,0]-x)/k
-    a[:,:,1]=(a[:,:,1]-y)/k
-    out[:,ID,:]=np.where(valid[:,:,None],a,0)
-    return out
 
 
 class PoseCUDA:
@@ -117,6 +102,8 @@ class PoseCUDA:
 
 
 if __name__=='__main__':
+    from arguments import Parser
+    Parser(description=__doc__).parse_args()
     import time
     from media import pngs
     import onnxruntime as rt
@@ -140,4 +127,3 @@ if __name__=='__main__':
     t0=time.perf_counter()
     for _ in range(60):gpu(inp)
     print('Без декодирования, кадров/с',60*BATCH/(time.perf_counter()-t0))
-

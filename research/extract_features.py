@@ -1,7 +1,13 @@
 """Кэш оценённых поз без изображений. Никаких имён файлов на входе модели."""
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import research  # подключает общие модули из src
+
 import csv
 import time
-from pathlib import Path
 import numpy as np
 from arguments import Parser
 from media import pngs
@@ -55,7 +61,7 @@ def main():
              if (i<=10)==(args.part=='dev')]
         jobs=((name,pngs(name)) for name in ids)
     else:
-        from external import pilot,frames
+        from research.external import pilot,frames
         jobs=((row['source']+'_'+row['sequence'],frames(row)) for row in pilot()
               if args.part in ('external',row['source']))
     RUN.mkdir(exist_ok=True,parents=True)

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from temporal_features import geometry,windows,stats
 from model import ROOT,FILES,checked
-from pose_cuda import prepare,to_points
+from pose_projection import prepare,to_points
 
 
 def sigmoid(z):
