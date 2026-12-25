@@ -5,10 +5,10 @@ import time
 
 from journal import EVENTS, connect, save, setting
 from telegram_api import BotError, Lease, TelegramAPI, WindowsVault, environment, identity, updates
-from bot42_media import (allowed_source, binding, migrate, stamp, recipient, delivery_states,
+from telegram_media import (allowed_source, binding, migrate, stamp, recipient, delivery_states,
                          enqueue_media, media_ready, media_failed, cancel_media, cancel_disallowed,
                          send_media, recover, expire_pending)
-from bot42_control import handle_update, refresh_buttons, outage, send_outage, keyboard
+from telegram_control import handle_update, refresh_buttons, outage, send_outage, keyboard
 
 
 def bind(journal, request, token, *, approved=False, use_env=False, vault=WindowsVault):

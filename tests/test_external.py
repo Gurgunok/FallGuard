@@ -11,10 +11,11 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(ROOT / "src"))
-import external
-import external_download as dl
-import external_real
+from research import external
+from research import external_download as dl
+from research import external_real
 
 
 class ExternalTests(unittest.TestCase):

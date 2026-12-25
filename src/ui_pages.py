@@ -585,7 +585,7 @@ def environment_report():
             return "ошибка SHA-256"
         return "проверено"
 
-    cfg=ROOT/"src/runtime_v4.json"
+    cfg=ROOT/"src/runtime.json"
     try:
         profile=json.loads(cfg.read_text(encoding="utf-8")) if cfg.is_file() else {}
         if not isinstance(profile,dict):

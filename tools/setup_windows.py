@@ -63,11 +63,10 @@ def validate_host():
             or getattr(sys, "abiflags", "")):
         raise Failure("Для сборки нужен обычный CPython 3.14 x64 для Windows.")
     try:
-        import tkinter
         import venv
         import ensurepip
     except ImportError:
-        raise Failure("Проверьте установку компонентов Tcl/Tk, venv и pip в Python 3.14.")
+        raise Failure("Проверьте установку компонентов venv и pip в Python 3.14.")
     pinned = (ROOT / "requirements.txt").read_text(encoding="utf-8-sig").splitlines()
     if pinned != list(WHEELS):
         raise Failure("Список пакетов не совпадает с перечнем контрольных сумм. Проверьте комплект.")
@@ -120,7 +119,7 @@ def packages(args):
                                           "--disable-pip-version-check", "check"):
         raise Failure("Версии или зависимости среды не совпадают с комплектом. Существующие "
                       "пакеты не заменены. Подготовьте отдельную распакованную копию.")
-    if launch(PYTHON, "-c", "import tkinter, av, numpy, cv2, mediapipe, onnxruntime; "
+    if launch(PYTHON, "-c", "import av, numpy, cv2, mediapipe, onnxruntime; "
                              "from PySide6 import QtWidgets"):
         raise Failure("Пакеты установлены, но не загружаются. Проверьте системные библиотеки Windows.")
     if pending:
@@ -145,7 +144,7 @@ def import_file(cached, target, expected):
 def models(args):
     sys.path.insert(0, str(ROOT / "src"))
     from model import FILES, HASHES
-    temporal = json.loads((ROOT / "src/runtime_v4.json").read_text(encoding="utf-8-sig"))
+    temporal = json.loads((ROOT / "src/runtime.json").read_text(encoding="utf-8-sig"))
     folder = ROOT / "models"
     if linked(folder):
         raise Failure("Каталог models является ссылкой. Подготовьте модели локально.")

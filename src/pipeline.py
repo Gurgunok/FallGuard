@@ -1,4 +1,4 @@
-"""Единая обработка V4.2 для окна, камеры, консоли и оценки."""
+"""Единая обработка для окна, камеры, консоли и оценки."""
 import json
 import math
 from pathlib import Path
@@ -10,9 +10,9 @@ from model import FULL as MODEL
 from pose_engine import Engine,packet
 from continuity import Observations
 from skeleton import render
-from pipeline_v1 import extract,draw,LINKS,CORE
+from pose_geometry import extract,draw,LINKS,CORE
 
-CONFIG=Path(__file__).with_name('runtime_v4.json')
+CONFIG=Path(__file__).with_name('runtime.json')
 
 
 def policy():

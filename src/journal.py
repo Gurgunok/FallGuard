@@ -336,7 +336,7 @@ class Journal:
         generation = setting(self.db, "generation")
         send = False
         if code=="low":
-            from bot42_media import low_allowed
+            from telegram_media import low_allowed
             if not low_allowed(self.db,key):
                 mode="mock"
         if self.service and generation and not self.simulation:

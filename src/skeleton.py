@@ -2,7 +2,7 @@
 import math
 import cv2
 import numpy as np
-from pipeline_v1 import LINKS
+from pose_geometry import LINKS
 
 PALETTE={'normal':'00C896','low':'F5BB32','prolonged':'FF843D','fall':'EF3B36','inactive':'FF843D',
          'recovery':'35B9FF','unknown':'8295A8','outside':'8295A8','warning':'F5BB32','default':'65D9FF'}

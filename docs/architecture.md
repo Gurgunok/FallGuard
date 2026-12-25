@@ -34,9 +34,9 @@
 | Операция | Модули |
 |---|---|
 | Чтение кадров, поиск по видео и камера | `media.py`, `playback.py`, `camera.py`, `live_control.py` |
-| Ориентиры, признаки и решение о движении | `pipeline.py`, `pose_engine.py`, `motion.py`, `continuity.py`, `temporal_runtime.py`, `posture.py` |
-| Работа окна и очереди запросов к базе | `ui_jobs.py`, `ui_monitor.py`, `journal.py`, `journal_low.py` |
+| Ориентиры, признаки и решение о движении | `pipeline.py`, `pose_engine.py`, `pose_projection.py`, `observation_states.py`, `motion.py`, `continuity.py`, `temporal_runtime.py`, `posture.py` |
+| Работа окна и очереди запросов к базе | `main_window.py`, `ui_jobs.py`, `ui_monitor.py`, `journal.py`, `journal_low.py` |
 | Подготовка разрешённых фрагментов | `incident_media.py`, `incident_media_codec.py`, `incident_media_store.py` |
-| Уведомления и ответы | `notify.py`, `telegram_api.py`, `bot42_control.py`, `bot42_media.py` |
+| Уведомления и ответы | `notify.py`, `telegram_api.py`, `telegram_control.py`, `telegram_media.py` |
 
-[К запуску и настройке приложения](../README.md)
+[Запуск и настройка приложения](user-guide.md) · [Подготовка данных](../research/README.md) · [Главная страница](../README.md)
