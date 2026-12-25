@@ -1,0 +1,58 @@
+name: Проверка FallGuard на Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Дополнительно загрузить и проверить модели оценки позы
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+
+jobs:
+  base:
+    name: Программа, имитации и интерфейс без загрузки моделей
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - name: Проверка среды
+        run: .\setup.cmd --no-models
+      - name: Запуск с временной БД
+        run: .\start.cmd --check --db ":memory:"
+      - name: Проверка координат без съёмки и отправки
+        run: .\start.cmd --demo --check --db ":memory:"
+      - name: Тесты с подставными источниками
+        run: .\.venv\Scripts\python.exe -I -X utf8 tools\setup_ci.py base
+
+  models:
+    name: Отдельные проверки с весами
+    if: github.event_name == 'workflow_dispatch' && inputs.models
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - name: Установка с проверкой SHA-256
+        run: .\setup.cmd
+      - name: Тесты с весами и проверка пустого кадра
+        run: .\.venv\Scripts\python.exe -I -X utf8 tools\setup_ci.py models
