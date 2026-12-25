@@ -1,0 +1,10 @@
+{
+  "mode": "v2",
+  "temporal": true,
+  "pose": "full",
+  "interval_ms": 60,
+  "threshold": 0.97,
+  "weights": "temporal_active.npz",
+  "identifier": "A0-750-lr.npz",
+  "sha256": "1dec199b99a4c102c00a09a2bbc338ef6a2f05004aad51f491ff28a23cd0c834"
+}

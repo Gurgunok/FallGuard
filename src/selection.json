@@ -1,0 +1,8 @@
+{
+  "mode": "rules",
+  "model": "full",
+  "interval_ms": 60,
+  "algorithm": "V2-rules",
+  "training": "real",
+  "seed": 151318
+}
