@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <title>Архитектура FallGuard</title>
+  <rect x="0" y="0" width="1600" height="900" rx="0" fill="#091724" stroke="none" stroke-width="1.6" />
+  <text x="52" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="56" font-weight="700" fill="#eef7ff" text-anchor="start">Архитектура FallGuard</text>
+  <text x="1545" y="80" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#65d9ff" text-anchor="end">FALLGUARD    /    КОМПЬЮТЕРНОЕ ЗРЕНИЕ</text>
+  <path d="M55 120H1545" stroke="#2c5069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M55 120H264" stroke="#65d9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <rect x="55" y="165" width="610" height="432" rx="0" fill="#10283a" stroke="none" stroke-width="1.6" />
+  <path d="M75 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M105 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M135 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M165 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M195 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M225 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M255 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M285 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M315 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M345 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M375 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M405 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M435 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M465 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M495 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M525 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M555 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M585 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M615 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M645 235V530" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 235H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 265H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 295H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 325H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 355H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 385H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 415H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 445H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 475H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M76 505H645" stroke="#2c5069" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M55 198V165H88M632 165H665V198M55 564V597H88M632 597H665V564" stroke="#65d9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <g transform="translate(97 200) scale(1.38) translate(-12 -12)">
+    <path d="M2 5H16V19H2Z M16 10L22 6V18L16 14" stroke="#65d9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+  <text x="132" y="209" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" fill="#eef7ff" text-anchor="start">Веб-камера или видеофайл</text>
+  <path d="M80 527H640" stroke="#bbd2e3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M183 264 Q452 243 600 464" stroke="#bbd2e3" stroke-width="2" fill="none" stroke-dasharray="6 9" />
+  <path d="M134,300L176,300L174,391L143,391L134,300" stroke="#47e3c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M134,300L126,346L117,388" stroke="#47e3c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M176,300L195,345L197,389" stroke="#47e3c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M174,391L182,453L190,521" stroke="#47e3c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M143,391L134,454L126,521" stroke="#47e3c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle cx="134" cy="300" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="176" cy="300" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="174" cy="391" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="143" cy="391" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="126" cy="346" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="117" cy="388" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="195" cy="345" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="197" cy="389" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="182" cy="453" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="190" cy="521" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="134" cy="454" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="126" cy="521" r="5" stroke="#47e3c1" stroke-width="3" fill="#091724" />
+  <circle cx="157" cy="266" r="16" stroke="#47e3c1" stroke-width="3" fill="#10283a" />
+  <path d="M345,345L371,377L312,415L290,391L345,345" stroke="#ffc165" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M345,345L308,326L278,287" stroke="#ffc165" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M371,377L404,403L444,418" stroke="#ffc165" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M312,415L361,460L339,520" stroke="#ffc165" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M290,391L320,450L283,508" stroke="#ffc165" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle cx="345" cy="345" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="371" cy="377" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="312" cy="415" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="290" cy="391" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="308" cy="326" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="278" cy="287" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="404" cy="403" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="444" cy="418" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="361" cy="460" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="339" cy="520" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="320" cy="450" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="283" cy="508" r="5" stroke="#ffc165" stroke-width="3" fill="#091724" />
+  <circle cx="389" cy="348" r="16" stroke="#ffc165" stroke-width="3" fill="#10283a" />
+  <path d="M574,472L575,510L487,514L486,482L574,472" stroke="#ff7977" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M574,472L540,444L511,464" stroke="#ff7977" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M575,510L552,520L507,522" stroke="#ff7977" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M487,514L423,518L364,522" stroke="#ff7977" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M486,482L430,489L380,502" stroke="#ff7977" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle cx="574" cy="472" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="575" cy="510" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="487" cy="514" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="486" cy="482" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="540" cy="444" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="511" cy="464" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="552" cy="520" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="507" cy="522" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="423" cy="518" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="364" cy="522" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="430" cy="489" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="380" cy="502" r="5" stroke="#ff7977" stroke-width="3" fill="#091724" />
+  <circle cx="610" cy="491" r="16" stroke="#ff7977" stroke-width="3" fill="#10283a" />
+  <circle cx="90" cy="563" r="4" stroke="#47e3c1" stroke-width="3" fill="#47e3c1" />
+  <text x="106" y="573" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#47e3c1" text-anchor="start">Стоит</text>
+  <circle cx="258" cy="563" r="4" stroke="#ffc165" stroke-width="3" fill="#ffc165" />
+  <text x="274" y="573" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#ffc165" text-anchor="start">Падает</text>
+  <circle cx="476" cy="563" r="4" stroke="#ff7977" stroke-width="3" fill="#ff7977" />
+  <text x="492" y="573" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#ff7977" text-anchor="start">Лежит</text>
+  <path d="M666 218L741 218" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(741 218) rotate(0)" d="M0 0L-13 -6V6Z" fill="#65d9ff" />
+  <path d="M750 165h770l25 25v89H750Z" stroke="#2c5069" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#10283a" />
+  <path d="M750 165v114" stroke="#65d9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="776" y="236" font-family="Arial, Liberation Sans, sans-serif" font-size="42" font-weight="700" fill="#65d9ff" text-anchor="start">01</text>
+  <text x="852" y="212" font-family="Arial, Liberation Sans, sans-serif" font-size="32" font-weight="700" fill="#eef7ff" text-anchor="start">Оценка позы</text>
+  <text x="851" y="255" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Координаты и качество ориентиров</text>
+  <text x="1515" y="210" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#65d9ff" text-anchor="end">MediaPipe и YOLO</text>
+  <path d="M802 280L802 322" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(802 322) rotate(90)" d="M0 0L-13 -6V6Z" fill="#65d9ff" />
+  <path d="M750 326h770l25 25v89H750Z" stroke="#2c5069" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#10283a" />
+  <path d="M750 326v114" stroke="#65d9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="776" y="397" font-family="Arial, Liberation Sans, sans-serif" font-size="42" font-weight="700" fill="#65d9ff" text-anchor="start">02</text>
+  <text x="852" y="373" font-family="Arial, Liberation Sans, sans-serif" font-size="32" font-weight="700" fill="#eef7ff" text-anchor="start">Анализ движения</text>
+  <text x="851" y="416" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Наклон корпуса, смещение и скорость</text>
+  <text x="1515" y="371" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#65d9ff" text-anchor="end">Метки времени</text>
+  <path d="M802 441L802 483" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(802 483) rotate(90)" d="M0 0L-13 -6V6Z" fill="#65d9ff" />
+  <path d="M750 487h770l25 25v89H750Z" stroke="#2c5069" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#10283a" />
+  <path d="M750 487v114" stroke="#ffc165" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="776" y="558" font-family="Arial, Liberation Sans, sans-serif" font-size="42" font-weight="700" fill="#ffc165" text-anchor="start">03</text>
+  <text x="852" y="534" font-family="Arial, Liberation Sans, sans-serif" font-size="32" font-weight="700" fill="#eef7ff" text-anchor="start">Выявление события</text>
+  <text x="851" y="577" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Возможное падение, длительная низкая поза</text>
+  <text x="1515" y="532" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#65d9ff" text-anchor="end">Правила и модель</text>
+  <path d="M802 602V634H548" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M548 634L548 684" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(548 684) rotate(90)" d="M0 0L-13 -6V6Z" fill="#65d9ff" />
+  <text x="55" y="658" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#65d9ff" text-anchor="start">ЛОКАЛЬНО</text>
+  <text x="1245" y="658" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#65d9ff" text-anchor="start">ВНЕШНЯЯ СВЯЗЬ</text>
+  <path d="M1210 627V824" stroke="#2c5069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <g transform="translate(75 714) scale(1.6) translate(-12 -12)">
+    <path d="M2 3H22V18H2Z M12 18V22 M7 22H17 M2 8H22" stroke="#65d9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+  <text x="110" y="725" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" fill="#eef7ff" text-anchor="start">Интерфейс Qt</text>
+  <text x="55" y="774" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Поза и сигнал</text>
+  <text x="55" y="813" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Решение оператора</text>
+  <g transform="translate(475 714) scale(1.6) translate(-12 -12)">
+    <path d="M2 6Q12 -1 22 6Q12 13 2 6V18Q12 25 22 18V6 M2 12Q12 19 22 12" stroke="#65d9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+  <text x="510" y="725" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" fill="#eef7ff" text-anchor="start">SQLite</text>
+  <text x="455" y="774" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Журнал событий</text>
+  <text x="455" y="813" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">и очередь отправки</text>
+  <g transform="translate(890 714) scale(1.6) translate(-12 -12)">
+    <path d="M4 17H20L18 14V10A6 6 0 0 0 6 10V14Z M10 20Q12 23 14 20 M12 2V4" stroke="#65d9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+  <text x="925" y="725" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" fill="#eef7ff" text-anchor="start">Уведомления</text>
+  <text x="870" y="774" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Отправка сигнала</text>
+  <text x="870" y="813" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">и приём ответа</text>
+  <g transform="translate(1265 714) scale(1.6) translate(-12 -12)">
+    <path d="M2 11L22 3L17 21L10 15L18 8L7 14Z M10 15V20L13 17" stroke="#65d9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+  <text x="1300" y="725" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" fill="#eef7ff" text-anchor="start">Telegram</text>
+  <text x="1245" y="774" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">Сигнал близкому</text>
+  <text x="1245" y="813" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="400" fill="#bbd2e3" text-anchor="start">и его ответ</text>
+  <path d="M359 760L433 760" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(433 760) rotate(0)" d="M0 0L-13 -6V6Z" fill="#65d9ff" />
+  <path d="M433 789L359 789" stroke="#47e3c1" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(359 789) rotate(180)" d="M0 0L-13 -6V6Z" fill="#47e3c1" />
+  <path d="M774 760L848 760" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(848 760) rotate(0)" d="M0 0L-13 -6V6Z" fill="#65d9ff" />
+  <path d="M848 789L774 789" stroke="#47e3c1" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(774 789) rotate(180)" d="M0 0L-13 -6V6Z" fill="#47e3c1" />
+  <path d="M1149 760L1223 760" stroke="#65d9ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(1223 760) rotate(0)" d="M0 0L-13 -6V6Z" fill="#65d9ff" />
+  <path d="M1223 789L1149 789" stroke="#47e3c1" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(1149 789) rotate(180)" d="M0 0L-13 -6V6Z" fill="#47e3c1" />
+  <path d="M55 852H1545" stroke="#2c5069" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="55" y="886" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#bbd2e3" text-anchor="start">Кадры обрабатываются на компьютере. Снимок и ролик передаются только с разрешения владельца.</text>
+  <path d="M747 544H706V613H270" stroke="#65D9FF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M270 613L270 684" stroke="#65D9FF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path transform="translate(270 684) rotate(90)" d="M0 0L-13 -6V6Z" fill="#65D9FF" />
+  <text x="292" y="658" font-size="29" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" text-anchor="start" fill="#C1D5E4">Кадр и поза</text>
+  <text x="574" y="674" font-size="29" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" text-anchor="start" fill="#C1D5E4">Событие</text>
+  <desc>Условные фазы движения. Кадр и поза поступают в окно Qt. Программа сохраняет событие и задание в SQLite. Служба уведомлений передаёт разрешённые сообщения через Telegram и записывает решение получателя.</desc>
+</svg>
