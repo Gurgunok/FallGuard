@@ -6,7 +6,7 @@ from unittest.mock import patch
 from types import SimpleNamespace
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from test_v2 import skel,samples
+from test_motion import skel,samples
 from continuity import Observations
 from posture import LowEpisodes,Warning
 from geometry_guard import reliable
@@ -14,7 +14,7 @@ from playback import Playback
 from pipeline import process
 from skeleton import render
 
-class Posture43(unittest.TestCase):
+class LowPostureTests(unittest.TestCase):
     def test_exact_default_without_fall(self):
         d=Observations()
         out=[d.step(t,skel(1)) for t in [*range(0,30000,100),29999,30000,30001,30100]]

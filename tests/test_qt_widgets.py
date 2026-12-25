@@ -14,7 +14,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QPalette, QColor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
-from app_v4 import application, arguments, Window
+from main_window import application, arguments, Window
 from design import Combo, ChoiceDelegate
 from ui_notify import PairCommand
 from ui_monitor import elapsed

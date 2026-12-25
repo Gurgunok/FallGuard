@@ -20,8 +20,8 @@ import camera_health
 import incident_media as media
 import incident_media_codec as codec
 import notify
-from bot42_control import COMMANDS, handle_update, outage, refresh_buttons, send_outage
-from bot42_media import (delivery_states, media_ready, recover, send_media,
+from telegram_control import COMMANDS, handle_update, outage, refresh_buttons, send_outage
+from telegram_media import (delivery_states, media_ready, recover, send_media,
                          FAILED, SENT, READY, UNKNOWN)
 from journal import Journal,save
 from telegram_api import BotError, MockAPI, TelegramAPI
@@ -48,7 +48,7 @@ def body(t):
                  points={11:(34,24,.98),12:(56,24,.99),23:(38,49,.97),24:(51,49,.98)})
 
 
-class Telegram42(unittest.TestCase):
+class TelegramDeliveryTests(unittest.TestCase):
     def setUp(self):
         for target in ('socket.socket.connect','socket.create_connection','notify.environment',
                        'notify.WindowsVault.load','notify.WindowsVault.store','notify.WindowsVault.remove'):
@@ -376,7 +376,7 @@ class Telegram42(unittest.TestCase):
 
     def test_oversize(self):
         key=self.prepare('auto')
-        with patch('bot42_media.MAX_VIDEO',1):
+        with patch('telegram_media.MAX_VIDEO',1):
             self.assertTrue(send_media(self.c,G,self.api,'video'))
         self.assertIn('большой',delivery_states(self.c,key)['video'])
         self.assertEqual(len(self.api.calls),1)

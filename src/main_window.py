@@ -43,7 +43,6 @@ def arguments(argv=None):
     p.add_argument("--camera-index",type=int,default=0,metavar="N",help="индекс веб-камеры OpenCV")
     p.add_argument("--db",type=Path,default=DEFAULT_DB,metavar="ФАЙЛ",help="локальный журнал SQLite")
     p.add_argument("--check",action="store_true",help="изолированная проверка с автовыходом без внешних отправок")
-    p.add_argument("--legacy",action="store_true",help="открыть прежнюю панель Tk")
     args=p.parse_args(argv)
     args.explicit_camera=any(v=="--camera-index" or v.startswith("--camera-index=")
                              for v in (sys.argv[1:] if argv is None else argv))

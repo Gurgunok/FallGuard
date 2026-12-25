@@ -13,7 +13,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
-from app_v4 import Window,application,arguments
+from main_window import Window,application,arguments
 from continuity import Observations
 from design import GOLD,GRAY,PHASE
 from skeleton import render

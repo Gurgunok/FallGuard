@@ -72,7 +72,7 @@ class Fixture(unittest.TestCase):
         return key
 
 
-class Media42(Fixture):
+class IncidentMediaTests(Fixture):
     def test_transactional_upgrade(self):
         """Добавление схемы откатывается вместе с вызывающей транзакцией."""
         with closing(sqlite3.connect(":memory:")) as c:

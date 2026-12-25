@@ -11,10 +11,10 @@ from prepare_v4 import OUT,read,sha,write
 from pose_engine import Engine,packet
 from temporal_runtime import StreamPose,predict,eligible
 from temporal_features import geometry,windows
-from states_v4 import Tracker
+from observation_states import Tracker
 
 GRID=(.50,.65,.80,.90,.97)
-RUNTIME=ROOT/'src/runtime_v4.json'
+RUNTIME=ROOT/'src/runtime.json'
 
 
 def frozen():

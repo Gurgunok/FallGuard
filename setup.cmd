@@ -10,7 +10,7 @@ if exist "%~dp0.venv\Scripts\python.exe" (
   ) else (
     python -I -c "import sys; sys.exit(sys.version_info[:2] != (3,14))" >nul 2>nul
     if errorlevel 1 (
-      echo Нужен CPython 3.14 для Windows x64 с Tcl/Tk, pip и venv. Проверьте команды py -3.14 и python.
+      echo Нужен CPython 3.14 для Windows x64 с pip и venv. Проверьте команды py -3.14 и python.
       exit /b 2
     )
     python -I -X utf8 "%~dp0tools\setup_windows.py" %*

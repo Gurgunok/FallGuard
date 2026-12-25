@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 WITH_WEIGHTS = {
-    "test_v2.Movement.test_frame_sampling_and_privacy",
-    "test_temporal_v4.TemporalTests.test_live_and_window_agree",
+    "test_motion.Movement.test_frame_sampling_and_privacy",
+    "test_temporal_runtime.TemporalTests.test_live_and_window_agree",
 }
 
 

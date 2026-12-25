@@ -10,15 +10,14 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 from PySide6.QtCore import Qt, QRectF
 from PySide6.QtTest import QTest
-from app_v4 import Window, application, arguments
+from main_window import Window, application, arguments
 from ui_monitor import image_for, fitted
 from pipeline import demo
 
 
-class InterfaceV4(unittest.TestCase):
+class MainWindowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # После испытаний Tk удаляем отложенные объекты Tcl в создавшем их потоке.
         gc.collect()
         cls.qt=application()
         cls.qt.setProperty("reducedMotion",True)

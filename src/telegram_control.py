@@ -6,7 +6,7 @@ import time
 
 from journal import EVENTS, MARKS, apply_mark, setting, save
 from telegram_api import BotError
-from bot42_media import (stamp, binding, request_available, request_video, video_problem, allowed_source,
+from telegram_media import (stamp, binding, request_available, request_video, video_problem, allowed_source,
                          QUEUED, SENT, BUSY, UNKNOWN, CANCELLED, EXPIRED)
 
 COMMANDS = {

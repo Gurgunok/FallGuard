@@ -8,7 +8,7 @@ from unittest.mock import patch, Mock
 from types import SimpleNamespace as NS
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from test_v2 import skel,samples
+from test_motion import skel,samples
 from camera_health import Health,register,outage_event,runtime_status
 from continuity import Observations,body,unusual
 from live_control import supervised
@@ -17,7 +17,7 @@ from skeleton import render
 import camera
 
 
-class Track42(unittest.TestCase):
+class TrackingTests(unittest.TestCase):
     def test_raise_arms_walk_in_crop_and_reacquire(self):
         d=Observations()
         for i in range(160):
@@ -121,7 +121,7 @@ class Track42(unittest.TestCase):
         self.assertEqual(Session(jobs,'camera',0).recent_n,0)
 
 
-class Device42(unittest.TestCase):
+class DeviceTests(unittest.TestCase):
     def setUp(self):
         self.now=0
         self.log=[]

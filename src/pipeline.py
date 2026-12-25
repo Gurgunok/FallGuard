@@ -12,7 +12,7 @@ from continuity import Observations
 from skeleton import render
 from pipeline_v1 import extract,draw,LINKS,CORE
 
-CONFIG=Path(__file__).with_name('runtime_v4.json')
+CONFIG=Path(__file__).with_name('runtime.json')
 
 
 def policy():
