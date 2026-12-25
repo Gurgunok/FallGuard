@@ -1,5 +1,6 @@
 """FallGuard. Палитра, типографика, векторные знаки и элементы интерфейса Qt."""
 
+from pathlib import Path
 from functools import lru_cache
 from PySide6.QtCore import Qt, QPointF, QRectF, QSize, QVariantAnimation, QEasingCurve, QTimer
 from PySide6.QtGui import (QColor, QFont, QFontMetrics, QLinearGradient, QPainter,
@@ -122,19 +123,34 @@ def glyph(p, name, x, y, size, color):
         _glyph(name, QColor(color).name()).render(p, QRectF(x, y, size, size))
 
 
+BRAND=Path(__file__).resolve().parents[1]/'assets/brand'
+
+
+@lru_cache(maxsize=2)
+def symbol(dark):
+    path=BRAND/('dark.svg' if dark else 'light.svg')
+    if path.is_file():
+        mark=QSvgRenderer(str(path))
+        if mark.isValid():
+            return mark
+    # Если локального знака нет, используем собственную буквенную монограмму.
+    return None
+
+
 def wordmark(p, x, y, size, dark=False, compact=False):
-    """Геометрическая эмблема из трёх граней и фирменное начертание."""
+    """Фирменная надпись не зависит от наличия дополнительных ресурсов."""
     p.save()
     p.setRenderHint(QPainter.Antialiasing)
     p.translate(x, y)
     p.scale(size/40, size/40)
-    p.setPen(Qt.NoPen)
-    for color, shape in [(BLUE, (1, 4, 37, 4, 31, 12, 13, 12)),
-                         (CYAN if dark else "#0780B1", (1, 7, 13, 15, 20, 35, 7, 24)),
-                         (CYAN, (16, 15, 30, 15, 21, 28)),
-                         ("#1682AC" if dark else DEEP, (23, 31, 36, 11, 33, 24, 20, 37))]:
-        p.setBrush(QColor(color))
-        p.drawPolygon(poly(*shape))
+    mark=symbol(bool(dark))
+    area=QRectF(0,0,40,40)
+    if mark is not None:
+        mark.render(p,area)
+    else:
+        p.setPen(QColor("#65D9FF" if dark else "#087DA6"))
+        p.setFont(font(24,"heading",-.7))
+        p.drawText(area,CENTER,"FG")
     if not compact:
         p.setPen(QColor(WHITE if dark else INK))
         p.setFont(font(21, "heading", .8))

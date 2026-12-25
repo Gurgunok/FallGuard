@@ -54,16 +54,35 @@ def arguments(argv=None):
     return args
 
 
+def window_icon(dark):
+    from design import BRAND
+    ico=BRAND/('dark.ico' if dark else 'light.ico')
+    if ico.is_file():
+        icon=QIcon(str(ico))
+        if not icon.isNull() and icon.availableSizes():
+            return icon
+    icon=QIcon()
+    for edge in (16,20,24,32,40,48,64,96,128,256):
+        pix=QPixmap(edge,edge)
+        pix.fill(Qt.transparent)
+        p=QPainter(pix)
+        wordmark(p,0,0,edge,dark,True)
+        p.end()
+        icon.addPixmap(pix)
+    return icon
+
+
 def application():
+    if sys.platform=="win32" and QApplication.instance() is None:
+        import ctypes
+        try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("FallGuard.Desktop")
+        except (AttributeError,OSError):
+            pass
     qt=QApplication.instance() or QApplication([sys.argv[0]])
     QLocale.setDefault(QLocale(QLocale.Russian,QLocale.Russia))
     configure(qt)
-    icon=QPixmap(64,64)
-    icon.fill(Qt.transparent)
-    p=QPainter(icon)
-    wordmark(p,0,0,64,False,True)
-    p.end()
-    qt.setWindowIcon(QIcon(icon))
+    qt.setWindowIcon(window_icon(qt.styleHints().colorScheme()==Qt.ColorScheme.Dark))
     return qt
 
 

@@ -1,6 +1,7 @@
 """Локальная панель просмотра. Анализ выполняется вне потока Tk."""
 
 import argparse
+import sys
 from collections import deque
 from dataclasses import dataclass
 import queue
@@ -81,6 +82,12 @@ class App:
         self.last_rows = None
         self.last_update = 0
         window.title("FallGuard • контроль падений")
+        icon=Path(__file__).resolve().parents[1]/"assets/brand/light.ico"
+        if sys.platform=="win32" and icon.is_file():
+            try:
+                window.iconbitmap(str(icon))
+            except tk.TclError:
+                pass
         window.configure(bg=BG)
         window.minsize(1100, 575)
         w = min(1360, window.winfo_screenwidth() - 34)
